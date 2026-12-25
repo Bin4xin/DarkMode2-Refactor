@@ -1,14 +1,16 @@
-<p align="center">
-<img src="https://lunova.studio/wp-content/uploads/2025/07/dark-mode-scaled.png" alt="pARPxN8.png" border="0" />
-</p>
+# DarkMode2
 
-<div align="center">
+Windows 10/11 自动切换颜色模式工具。
 
-# DarkMode2-Refactor
+## 下载
 
-由 Lunova Studio 开发的
-Windows10/11自动切换颜色模式工具
+当前提供 Windows x64 自包含预发布版：
 
-</div>
+- [查看 GitHub Release](https://github.com/Bin4xin/DarkMode2-Refactor/releases/tag/v2.1.5-x64)
+- [直接下载 DarkMode2-x64.zip](https://github.com/Bin4xin/DarkMode2-Refactor/releases/download/v2.1.5-x64/DarkMode2-x64.zip)
 
-## 🚀 请前往我们的官方文档查看教程
+下载并解压后，运行 `DarkMode.Ui.exe`。
+
+## 源代码
+
+本仓库基于 [Lunova Studio/DarkMode2-Refactor](https://github.com/Lunova-Studio/DarkMode2-Refactor)。
