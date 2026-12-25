@@ -39,10 +39,11 @@ jobs:
       
       # Restore the application to populate the obj folder with RuntimeIdentifiers
       - name: Restore the application
-        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=$env:Configuration /p:Platform=$env:Platform
+        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=$env:Configuration /p:Platform=$env:Platform /p:RuntimeIdentifier=$env:RuntimeIdentifier
         env:
           Configuration: ${{ matrix.configuration }}
           Platform: ${{ matrix.platform }}
+          RuntimeIdentifier: ${{ matrix.platform == 'arm64' && 'win-arm64' || 'win-x64' }}
       
       # Decode the base 64 encoded pfx and save the Signing_Certificate
       - name: Decode the pfx
@@ -53,7 +54,7 @@ jobs:
 
       - name: Build for ${{ matrix.platform }}
         run: |
-          msbuild DarkMode.sln /p:Platform=${{ matrix.platform }} /p:Configuration=${{ matrix.configuration }}
+          msbuild DarkMode.sln /p:Platform=${{ matrix.platform }} /p:Configuration=${{ matrix.configuration }} /p:RuntimeIdentifier=${{ matrix.platform == 'arm64' && 'win-arm64' || 'win-x64' }}
       
       # Create the app package by building and packaging the Windows Application Packaging project
       - name: Create the app package
