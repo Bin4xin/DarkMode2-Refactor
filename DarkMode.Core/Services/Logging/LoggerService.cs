@@ -4,6 +4,7 @@ using DarkMode.Core.Interfaces.Config;
 using DarkMode.Core.Models;
 using DarkMode.Core.Services.Config;
 using DarkMode.Core.Utils;
+using Microsoft.Extensions.Logging.Abstractions;
 using Serilog;
 using Serilog.Events;
 
@@ -11,7 +12,7 @@ namespace DarkMode.Core.Services.Logging;
 
 public class LoggerService
 {
-    private readonly IConfigService _configService = new ConfigService(null);
+    private readonly IConfigService _configService = new ConfigService(NullLogger<ConfigService>.Instance);
     private const string LogOutputTemplate = "[{Timestamp:yyyy-MM-dd HH:mm:ss}] [{Level}] ({SourceContext}): {Message:lj}{NewLine}{Exception}";
     public static ILogger CreateLogger()
     {

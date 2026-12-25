@@ -29,15 +29,26 @@ jobs:
           -p:Platform=x64
           -p:PublishAot=false
 
+      - name: Smoke test application startup
+        shell: pwsh
+        run: |
+          $appPath = (Resolve-Path artifacts\DarkMode2-x64\DarkMode.Ui.exe).Path
+          $app = Start-Process -FilePath $appPath -WorkingDirectory (Split-Path $appPath) -PassThru
+          Start-Sleep -Seconds 10
+          if (-not (Get-Process -Id $app.Id -ErrorAction SilentlyContinue)) {
+            throw 'DarkMode.Ui.exe exited during startup.'
+          }
+          Stop-Process -Id $app.Id
+
       - name: Create x64 archive
         run: Compress-Archive -Path artifacts\DarkMode2-x64\* -DestinationPath artifacts\DarkMode2-x64.zip
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.1.5-x64
-          name: DarkMode2 2.1.5 (x64)
+          tag_name: v2.1.5-x64-fix1
+          name: DarkMode2 2.1.5 (x64 startup fix)
           target_commitish: ${{ github.sha }}
           prerelease: true
-          body: Self-contained x64 Windows build. Extract the archive and run DarkMode.Ui.exe.
+          body: Self-contained x64 Windows build with a first-launch configuration fix. Extract the archive and run DarkMode.Ui.exe.
           files: artifacts/DarkMode2-x64.zip
