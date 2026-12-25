@@ -39,9 +39,10 @@ jobs:
       
       # Restore the application to populate the obj folder with RuntimeIdentifiers
       - name: Restore the application
-        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=$env:Configuration
+        run: msbuild $env:Solution_Name /t:Restore /p:Configuration=$env:Configuration /p:Platform=$env:Platform
         env:
           Configuration: ${{ matrix.configuration }}
+          Platform: ${{ matrix.platform }}
       
       # Decode the base 64 encoded pfx and save the Signing_Certificate
       - name: Decode the pfx
@@ -78,4 +79,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.platform }} Package
-          path: DarkMode\DarkMode.Ui\bin\${{ matrix.configuration }}\${{ matrix.platform }}
+          path: DarkMode.Ui\bin\${{ matrix.platform == 'arm64' && 'ARM64' || matrix.platform }}\${{ matrix.configuration }}\**
